@@ -12,6 +12,13 @@ neo4j:
 init:
 	pip install -r requirements.txt
 
-# load trade data into neo4j, this would only need to be done once per file
+# ------- Data loading scripts, only needs to be done once on an empty database -------
+
 load-trade-data:
 	python3 -m scripts.process_trade_data
+
+load-crop-yield-data:
+	python3 -m scripts.process_crop_data
+
+load-disaster-data:
+	python3 -m scripts.disaster_data
