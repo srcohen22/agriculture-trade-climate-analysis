@@ -1,10 +1,13 @@
 # --------- Cypher queries to load data into neo4j ----------
 
-# --------- Importing Trade Flow Data -----------
+# --------- Shared Queries -----------
+
 # Cypher query to create country nodes
 create_country = """
 MERGE (c:Country {id: $id, name: $name, year: $year})
 """
+
+# --------- Importing Trade Flow Data -----------
 
 # Cypher query to create export resource nodes
 create_resource_exports = """
@@ -26,5 +29,11 @@ MERGE (export)-[:FLOWS {weight: $weight}]->(import)
 """
 
 # --------- Importing Crop Yield Data -----------
+
+# Cypher query to create a crop yield data point node attached to a specific country
+create_crop_yield_data = """
+MATCH (c:Country {id: $countryId, year: $year})
+MERGE (c)-[:GROWS]->(r:Resource:$($crop) {type: $crop, yield: $cropYield})
+"""
 
 # --------- Importing Disaster Data -----------
