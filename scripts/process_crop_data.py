@@ -2,6 +2,7 @@
 import os
 from dotenv import load_dotenv
 load_dotenv()
+import logging
 import pandas as pd
 from neo4j import GraphDatabase
 import neo4j_utils.neo4j_config as neo4j_config
@@ -50,12 +51,13 @@ def attach_yield(year, countryId, crop, cropYield):
 #   - Soybean: soybean yield data
 useful_columns = ['Entity', 'Code', 'Year', 'Wheat', 'Maize', 'Rice', 'Soybean']
 
-# Load the trade data into a data frame
+# Load the crop data into a data frame
 yield_data = pd.read_csv('data/yields-key-staple-crops.csv', encoding='iso-8859-1', index_col=False, usecols=useful_columns)
 
 # -------- Load data into neo4j --------
 
 # Open Neo4j Driver
+logging.info("Began loading crop yield data into neo4j...")
 driver = neo4j_config.open_driver()
 
 # 1. Merge create the country with the key on date, any dates missed in the first pass will be created here
@@ -68,4 +70,5 @@ clean_yield_data = yield_data.drop_duplicates().dropna(subset=['Code', 'Entity']
 yield_data.apply(process_yield_data, axis=1)
 
 # Close the neo4j driver
+logging.info("Completed loading crop yield data into neo4j...")
 driver.close()

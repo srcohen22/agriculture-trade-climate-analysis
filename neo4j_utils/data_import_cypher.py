@@ -37,3 +37,9 @@ MERGE (c)-[:GROWS]->(r:Resource:$($crop) {type: $crop, yield: $cropYield})
 """
 
 # --------- Importing Disaster Data -----------
+
+# Cypher query to create a disaster node attached to a specific country
+create_disaster_node = """
+MATCH (c:Country {id: $countryId, year: $year})
+MERGE (c)-[:IMPACTED_BY]->(d:Disaster {type: $type, subtype: $subtype, year: $year, totalEvents: $totalEvents, affected: $affected, damage: $damage, damageAdj: $damageAdj})
+"""

@@ -1,5 +1,4 @@
 Year,Country,ISO,Disaster Group,Disaster Subroup,Disaster Type,Disaster Subtype,Total Events,Total Affected,Total Deaths,"Total Damage (USD, original)","Total Damage (USD, adjusted)",CPI
-#date +occurred,#country +name,#country +code,#cause +group,#cause +subgroup,#cause +type,#cause +subtype,#frequency,#affected +ind,#affected +ind +killed,,#value +usd,
 2000,Afghanistan,AFG,Natural,Climatological,Drought,Drought,1,2580000,37,50000,93479,53.4877366816787
 2000,Algeria,DZA,Natural,Hydrological,Flood,Flash flood,1,100,28,,,53.4877366816787
 2000,Angola,AGO,Natural,Hydrological,Flood,Flood (General),3,9011,15,,,53.4877366816787

@@ -1,5 +1,5 @@
 # Add PHONY targets
-.PHONY: neo4j init load-trade-data
+.PHONY: neo4j init load-all-data load-trade-data load-crop-yield-data load-disaster-data
 
 # install and run neo4j container
 neo4j:
@@ -14,6 +14,8 @@ init:
 
 # ------- Data loading scripts, only needs to be done once on an empty database -------
 
+load-all-data: load-trade-data load-crop-yield-data load-disaster-data
+
 load-trade-data:
 	python3 -m scripts.process_trade_data
 
@@ -21,4 +23,4 @@ load-crop-yield-data:
 	python3 -m scripts.process_crop_data
 
 load-disaster-data:
-	python3 -m scripts.disaster_data
+	python3 -m scripts.process_disaster_data
