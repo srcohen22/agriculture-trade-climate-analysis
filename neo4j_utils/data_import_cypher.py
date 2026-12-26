@@ -11,20 +11,20 @@ MERGE (c:Country {id: $id, name: $name, year: $year})
 
 # Cypher query to create export resource nodes
 create_resource_exports = """
-MATCH (c:Country {id: $exporterId})
+MATCH (c:Country {id: $exporterId, year: $year})
 MERGE (c)-[:EXPORTS]->(r:Resource:Export:$($resourceTag) {id: $resourceId, type: $type, year: $year, qty: $qty})
 """
 
 # Cypher query to create import resource nodes
 create_resource_imports = """
-MATCH (c:Country {id: $importerId})
+MATCH (c:Country {id: $importerId, year: $year})
 MERGE (c)<-[:IMPORTS]-(r:Resource:Import:$($resourceTag) {id: $resourceId, type: $type, year: $year, qty: $qty})
 """
 
 # Cypher query to create relationships between countries and resources
 create_trade_flows = """
-MATCH (export:Resource:Export {id: $exportId})
-MATCH (import:Resource:Import {id: $importId})
+MATCH (export:Resource:Export {id: $exportId, year: $year})
+MATCH (import:Resource:Import {id: $importId, year: $year})
 MERGE (export)-[:FLOWS {weight: $weight}]->(import)
 """
 

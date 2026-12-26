@@ -2,7 +2,6 @@
 import os
 from dotenv import load_dotenv
 load_dotenv()
-import logging
 import pandas as pd
 from neo4j import GraphDatabase
 import neo4j_utils.neo4j_config as neo4j_config
@@ -57,7 +56,7 @@ yield_data = pd.read_csv('data/yields-key-staple-crops.csv', encoding='iso-8859-
 # -------- Load data into neo4j --------
 
 # Open Neo4j Driver
-logging.info("Began loading crop yield data into neo4j...")
+print("Began loading crop yield data into neo4j...")
 driver = neo4j_config.open_driver()
 
 # 1. Merge create the country with the key on date, any dates missed in the first pass will be created here
@@ -70,5 +69,5 @@ clean_yield_data = yield_data.drop_duplicates().dropna(subset=['Code', 'Entity']
 yield_data.apply(process_yield_data, axis=1)
 
 # Close the neo4j driver
-logging.info("Completed loading crop yield data into neo4j...")
+print("Completed loading crop yield data into neo4j...")
 driver.close()
