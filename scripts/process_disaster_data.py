@@ -2,7 +2,6 @@
 import os
 from dotenv import load_dotenv
 load_dotenv()
-import logging
 import pandas as pd
 from neo4j import GraphDatabase
 import neo4j_utils.neo4j_config as neo4j_config
@@ -58,7 +57,7 @@ disaster_data = pd.read_csv('data/emdat-disaster-data.csv', encoding='iso-8859-1
 # -------- Load data into neo4j --------
 
 # Open Neo4j Driver
-logging.info("Began loading disaster data into neo4j...")
+print("Began loading disaster data into neo4j...")
 driver = neo4j_config.open_driver()
 
 # 1. Merge create the countries, any existing countries in the database won't be duplicated
@@ -73,5 +72,5 @@ clean_disaster_data['Year'] = clean_disaster_data['Year'].astype(int)
 clean_disaster_data.apply(process_disaster_data, axis=1)
 
 # Close the neo4j driver
-logging.info("Completed loading disaster data into neo4j...")
+print("Completed loading disaster data into neo4j...")
 driver.close()
